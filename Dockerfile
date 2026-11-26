@@ -28,6 +28,8 @@ RUN pip install \
 COPY app/ /app/
 
 COPY start-dashboard.sh /start-dashboard.sh
+# The router files the guided setup sends to the Firewalla (setup.py reads /router).
+COPY router/ /router/
 
 # Keep start-dashboard.sh saved with Unix (LF) line endings.
 CMD ["/bin/sh", "/start-dashboard.sh"]
