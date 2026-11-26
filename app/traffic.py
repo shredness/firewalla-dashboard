@@ -1157,8 +1157,10 @@ def msp_worker():
     time.sleep(30)   # let the router's device list arrive first
     while True:
         try:
-            if not MSP_URL:
-                raise RuntimeError("FIREWALLA_MSP_URL is not set")
+            if not MSP_URL:   # optional: off until FIREWALLA_MSP_URL is set
+                msp["error"] = None
+                time.sleep(MSP_SECONDS)
+                continue
             with open(MSP_TOKEN_FILE, encoding="utf-8") as handle:
                 token = handle.read().strip()
             box = msp_box(token)
