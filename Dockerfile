@@ -27,7 +27,7 @@ RUN pip install \
 
 COPY app/ /app/
 
-# start-dashboard.sh is not built in: compose.yaml mounts it from the NAS
-# folder at /start-dashboard.sh and runs it, so changes to it need only
-# a container restart. Keep it saved with Unix (LF) line endings.
+COPY start-dashboard.sh /start-dashboard.sh
+
+# Keep start-dashboard.sh saved with Unix (LF) line endings.
 CMD ["/bin/sh", "/start-dashboard.sh"]
